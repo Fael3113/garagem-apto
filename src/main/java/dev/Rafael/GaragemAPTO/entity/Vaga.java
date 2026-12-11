@@ -4,7 +4,8 @@ import jakarta.persistence.*;
 import lombok.*;
 
 @Entity
-@Table(name = "vaga")
+@Table(name = "vaga",
+		uniqueConstraints = @UniqueConstraint(name = "uk_vaga_numero_bloco", columnNames = {"numero", "bloco"}))
 @Getter
 @Setter
 @Builder
@@ -16,10 +17,10 @@ public class Vaga {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	@Column(nullable = false, unique = true)
+	@Column(nullable = false, length = 10)
 	private String numero;
 
-	@Column(length = 10)
+	@Column(nullable = false, length = 10)
 	private String bloco;
 
 }

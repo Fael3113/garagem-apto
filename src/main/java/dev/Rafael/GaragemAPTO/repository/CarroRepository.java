@@ -6,4 +6,9 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface CarroRepository extends JpaRepository<Carro, Long> {
+
+	Boolean existsByVagaId(Long vagaId);
+
+	Boolean existsByResponsavelId(Long responsavelId);
+
 }
