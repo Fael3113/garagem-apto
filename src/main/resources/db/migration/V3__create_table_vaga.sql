@@ -1,0 +1,5 @@
+CREATE TABLE vaga (
+    id SERIAL PRIMARY KEY,
+    numero VARCHAR(10) NOT NULL UNIQUE,
+    bloco VARCHAR(10)
+);

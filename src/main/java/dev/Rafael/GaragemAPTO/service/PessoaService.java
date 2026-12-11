@@ -1,0 +1,51 @@
+package dev.Rafael.GaragemAPTO.service;
+
+import dev.Rafael.GaragemAPTO.controller.request.PessoaRequest;
+import dev.Rafael.GaragemAPTO.entity.Pessoa;
+import dev.Rafael.GaragemAPTO.exceptions.ResourceNotFoundException;
+import dev.Rafael.GaragemAPTO.repository.PessoaRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Optional;
+
+@Service
+@RequiredArgsConstructor
+public class PessoaService {
+
+	private final PessoaRepository pessoaRepository;
+
+	public List<Pessoa> findAll() {
+		return pessoaRepository.findAll();
+	}
+
+	public Optional<Pessoa> findById(Long id) {
+		return Optional.of(pessoaRepository.findById(id)
+				.orElseThrow(() -> new ResourceNotFoundException("Pessoa not found")));
+	}
+
+	public Pessoa save(Pessoa pessoa) {
+		return pessoaRepository.save(pessoa);
+	}
+
+	public void delete(Long id) {
+		pessoaRepository.deleteById(id);
+	}
+
+	public Optional<Pessoa> update(Long id, PessoaRequest request) {
+		Optional<Pessoa> optionalPessoa = pessoaRepository.findById(id);
+		if (optionalPessoa.isPresent()) {
+			Pessoa pessoa = optionalPessoa.get();
+			pessoa.setNome(request.nome());
+			pessoa.setEmail(request.email());
+			pessoa.setCpf(request.cpf());
+			pessoa.setApartamento(request.apartamento());
+
+			pessoaRepository.save(pessoa);
+			return Optional.of(pessoa);
+		}
+		return Optional.empty();
+	}
+
+}
