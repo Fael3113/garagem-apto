@@ -22,11 +22,11 @@ public class Carro {
 	@Column(length = 50, nullable = false, unique = true)
 	private String placa;
 
-	@ManyToOne(fetch = FetchType.LAZY, optional = false)
-	@JoinColumn(name = "responsavel_id", nullable = false)
+	@OneToOne(fetch = FetchType.LAZY, optional = false)
+	@JoinColumn(name = "responsavel_id", nullable = false, unique = true)
 	private Pessoa responsavel;
 
 	@OneToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name = "vaga_id", unique = true)
+	@JoinColumn(name = "vaga_id", nullable = false, unique = true)
 	private Vaga vaga;
 }
