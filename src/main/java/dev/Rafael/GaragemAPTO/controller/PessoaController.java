@@ -55,4 +55,13 @@ public class PessoaController implements PessoaControllerDoc {
 				.map(pessoa -> ResponseEntity.ok(PessoaMapper.toPessoaResponse(pessoa)))
 				.orElseThrow(() -> new ResourceNotFoundException("Pessoa não encontrada"));
 	}
+
+	@GetMapping(value = "/search", params = "nome")
+	public ResponseEntity<List<PessoaResponse>> findByNome(@RequestParam String nome) {
+		List<PessoaResponse> pessoas = pessoaService.findByNome(nome)
+				.stream()
+				.map(PessoaMapper::toPessoaResponse)
+				.toList();
+		return ResponseEntity.ok(pessoas);
+	}
 }

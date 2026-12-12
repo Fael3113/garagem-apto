@@ -7,6 +7,7 @@ import dev.Rafael.GaragemAPTO.repository.PessoaRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -48,4 +49,11 @@ public class PessoaService {
 		return Optional.empty();
 	}
 
+	public List<Pessoa> findByNome(String nome) {
+		List<Pessoa> pessoas = pessoaRepository.findByNomeContainingIgnoreCase(nome);
+		if (pessoas.isEmpty()) {
+			throw new ResourceNotFoundException("Pessoa not found");
+		}
+		return pessoas;
+	}
 }
