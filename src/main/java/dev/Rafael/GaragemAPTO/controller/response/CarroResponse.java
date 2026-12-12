@@ -12,6 +12,6 @@ public record CarroResponse(@Schema(type = "number", description = "Id do carro"
                             String placa,
                             @Schema(type = "string", description = "Nome do responsavel do carro")
                             String responsavel,
-                            @Schema(type = "number", description = "Numero da vaga do carro")
+                            @Schema(type = "string", description = "Numero da vaga do carro")
                             String vaga) {
 }
