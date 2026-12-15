@@ -6,10 +6,14 @@ import dev.Rafael.GaragemAPTO.docs.PessoaControllerDoc;
 import dev.Rafael.GaragemAPTO.entity.Pessoa;
 import dev.Rafael.GaragemAPTO.exceptions.ResourceNotFoundException;
 import dev.Rafael.GaragemAPTO.mapper.PessoaMapper;
+import dev.Rafael.GaragemAPTO.security.JWTUserData;
 import dev.Rafael.GaragemAPTO.service.PessoaService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -63,5 +67,13 @@ public class PessoaController implements PessoaControllerDoc {
 				.map(PessoaMapper::toPessoaResponse)
 				.toList();
 		return ResponseEntity.ok(pessoas);
+	}
+
+	@PostMapping("/me")
+	@PreAuthorize("hasRole('MORADOR')")
+	public ResponseEntity<PessoaResponse> criarMeuPerfil(@AuthenticationPrincipal JWTUserData userData,
+	                                                     @Valid @RequestBody PessoaRequest request) {
+		Pessoa saved = pessoaService.criarMeuPerfil(userData.id(), PessoaMapper.toPessoa(request));
+		return ResponseEntity.status(HttpStatus.CREATED).body(PessoaMapper.toPessoaResponse(saved));
 	}
 }

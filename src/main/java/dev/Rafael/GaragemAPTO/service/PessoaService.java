@@ -2,8 +2,12 @@ package dev.Rafael.GaragemAPTO.service;
 
 import dev.Rafael.GaragemAPTO.controller.request.PessoaRequest;
 import dev.Rafael.GaragemAPTO.entity.Pessoa;
+import dev.Rafael.GaragemAPTO.entity.User;
+import dev.Rafael.GaragemAPTO.exceptions.ConflictException;
 import dev.Rafael.GaragemAPTO.exceptions.ResourceNotFoundException;
 import dev.Rafael.GaragemAPTO.repository.PessoaRepository;
+import dev.Rafael.GaragemAPTO.repository.UserRepository;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -16,6 +20,7 @@ import java.util.Optional;
 public class PessoaService {
 
 	private final PessoaRepository pessoaRepository;
+	private final UserRepository userRepository;
 
 	public List<Pessoa> findAll() {
 		return pessoaRepository.findAll();
@@ -55,5 +60,27 @@ public class PessoaService {
 			throw new ResourceNotFoundException("Pessoa not found");
 		}
 		return pessoas;
+	}
+
+	@Transactional
+	public Pessoa criarMeuPerfil(Long userId, Pessoa pessoa) {
+		User user = userRepository.findById(userId)
+				.orElseThrow(() -> new ResourceNotFoundException("Usuário não encontrado"));
+
+		if (user.getPessoa() != null) {
+			throw new ConflictException("Perfil já cadastrado");
+		}
+		if (pessoaRepository.existsByCpf(pessoa.getCpf())) {
+			throw new ConflictException("CPF já cadastrado");
+		}
+		if (pessoaRepository.existsByEmail(pessoa.getEmail())) {
+			throw new ConflictException("Email já cadastrado");
+		}
+
+		Pessoa saved = pessoaRepository.save(pessoa);
+		user.setPessoa(saved);
+		userRepository.save(user);
+
+		return saved;
 	}
 }
