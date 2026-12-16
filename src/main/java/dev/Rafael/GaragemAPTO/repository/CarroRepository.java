@@ -9,6 +9,6 @@ public interface CarroRepository extends JpaRepository<Carro, Long> {
 
 	Boolean existsByVagaId(Long vagaId);
 
-	Boolean existsByResponsavelId(Long responsavelId);
+	Boolean existsByResponsavelId(Long pessoaId);
 
 }

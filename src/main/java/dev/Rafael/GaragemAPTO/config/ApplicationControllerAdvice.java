@@ -2,6 +2,7 @@ package dev.Rafael.GaragemAPTO.config;
 
 import dev.Rafael.GaragemAPTO.exceptions.ConflictException;
 import dev.Rafael.GaragemAPTO.exceptions.ResourceNotFoundException;
+import dev.Rafael.GaragemAPTO.exceptions.SenhaAtualIncorretaException;
 import dev.Rafael.GaragemAPTO.exceptions.UsernameOrPasswordInvalidException;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -26,6 +27,12 @@ public class ApplicationControllerAdvice {
 	@ExceptionHandler(UsernameOrPasswordInvalidException.class)
 	@ResponseStatus(HttpStatus.BAD_REQUEST)
 	public String handleNotFoundException(UsernameOrPasswordInvalidException ex) {
+		return ex.getMessage();
+	}
+
+	@ExceptionHandler(SenhaAtualIncorretaException.class)
+	@ResponseStatus(HttpStatus.BAD_REQUEST)
+	public String handleNotFoundException(SenhaAtualIncorretaException ex) {
 		return ex.getMessage();
 	}
 }

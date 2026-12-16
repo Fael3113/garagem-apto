@@ -2,6 +2,7 @@ package dev.Rafael.GaragemAPTO.mapper;
 
 import dev.Rafael.GaragemAPTO.controller.request.PessoaRequest;
 import dev.Rafael.GaragemAPTO.controller.response.PessoaResponse;
+import dev.Rafael.GaragemAPTO.controller.response.PessoaResumoResponse;
 import dev.Rafael.GaragemAPTO.entity.Pessoa;
 import lombok.experimental.UtilityClass;
 
@@ -29,5 +30,14 @@ public class PessoaMapper {
 				.apartamento(pessoa.getApartamento())
 				.build();
 
+	}
+
+	public static PessoaResumoResponse toPessoaResumoResponse(Pessoa pessoa) {
+		return PessoaResumoResponse.builder()
+				.id(pessoa.getId())
+				.nome(pessoa.getNome())
+				.email(pessoa.getEmail())
+				.apartamento(pessoa.getApartamento())
+				.build();
 	}
 }
