@@ -16,6 +16,8 @@ public interface PessoaRepository extends JpaRepository<Pessoa, Long> {
 
 	boolean existsByEmail(String email);
 
+	boolean existsByVagaId(Long vagaId);
+
 	boolean existsByCpfAndIdNot(String cpf, Long id);
 
 	boolean existsByEmailAndIdNot(String email, Long id);
