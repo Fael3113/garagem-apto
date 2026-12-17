@@ -67,15 +67,15 @@ public interface PessoaControllerDoc {
 	@ApiResponse(responseCode = "404", description = "Pessoa não encontrada")
 	ResponseEntity<PessoaResponse> findById(Long id);
 
-	@Operation(summary = "Atualizar pessoa",
-			description = "Atualiza todos os dados de uma pessoa. Apenas administrador.")
-	@ApiResponse(responseCode = "200", description = "Pessoa atualizada")
-	@ApiResponse(responseCode = "400", description = "Dados inválidos")
-	@ApiResponse(responseCode = "401", description = "Não autenticado")
-	@ApiResponse(responseCode = "403", description = "Apenas administrador")
-	@ApiResponse(responseCode = "404", description = "Pessoa não encontrada")
-	@ApiResponse(responseCode = "409", description = "CPF ou email já em uso")
-	ResponseEntity<PessoaResponse> update(Long id, PessoaRequest request);
+//	@Operation(summary = "Atualizar pessoa",
+//			description = "Atualiza todos os dados de uma pessoa. Apenas administrador.")
+//	@ApiResponse(responseCode = "200", description = "Pessoa atualizada")
+//	@ApiResponse(responseCode = "400", description = "Dados inválidos")
+//	@ApiResponse(responseCode = "401", description = "Não autenticado")
+//	@ApiResponse(responseCode = "403", description = "Apenas administrador")
+//	@ApiResponse(responseCode = "404", description = "Pessoa não encontrada")
+//	@ApiResponse(responseCode = "409", description = "CPF ou email já em uso")
+//	ResponseEntity<PessoaResponse> update(Long id, PessoaRequest request);
 
 	@Operation(summary = "Excluir pessoa",
 			description = "Exclui a pessoa e desvincula do usuário. Só é possível sem carros vinculados. Apenas administrador.")

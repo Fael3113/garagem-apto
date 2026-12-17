@@ -74,11 +74,11 @@ public class PessoaController implements PessoaControllerDoc {
 		return ResponseEntity.ok(PessoaMapper.toPessoaResponse(pessoaService.findById(id)));
 	}
 
-	@PutMapping("/{id}")
-	@PreAuthorize("hasRole('ADMIN')")
-	public ResponseEntity<PessoaResponse> update(@PathVariable Long id, @Valid @RequestBody PessoaRequest request) {
-		return ResponseEntity.ok(PessoaMapper.toPessoaResponse(pessoaService.update(id, request)));
-	}
+//	@PutMapping("/{id}")
+//	@PreAuthorize("hasRole('ADMIN')")
+//	public ResponseEntity<PessoaResponse> update(@PathVariable Long id, @Valid @RequestBody PessoaRequest request) {
+//		return ResponseEntity.ok(PessoaMapper.toPessoaResponse(pessoaService.update(id, request)));
+//	}
 
 	@DeleteMapping("/{id}")
 	@PreAuthorize("hasRole('ADMIN')")

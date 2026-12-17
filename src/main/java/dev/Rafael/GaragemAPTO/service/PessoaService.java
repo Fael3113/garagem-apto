@@ -60,7 +60,6 @@ public class PessoaService {
 			throw new ConflictException("Email já cadastrado");
 		}
 
-		pessoa.setNome(request.nome());
 		pessoa.setEmail(request.email());
 		return pessoaRepository.save(pessoa);
 	}
@@ -96,23 +95,23 @@ public class PessoaService {
 		return pessoas;
 	}
 
-	@Transactional
-	public Pessoa update(Long id, PessoaRequest request) {
-		Pessoa pessoa = findById(id);
-
-		if (pessoaRepository.existsByCpfAndIdNot(request.cpf(), id)) {
-			throw new ConflictException("CPF já cadastrado");
-		}
-		if (pessoaRepository.existsByEmailAndIdNot(request.email(), id)) {
-			throw new ConflictException("Email já cadastrado");
-		}
-
-		pessoa.setNome(request.nome());
-		pessoa.setCpf(request.cpf());
-		pessoa.setEmail(request.email());
-		pessoa.setApartamento(request.apartamento());
-		return pessoaRepository.save(pessoa);
-	}
+//	@Transactional
+//	public Pessoa update(Long id, PessoaRequest request) {
+//		Pessoa pessoa = findById(id);
+//
+//		if (pessoaRepository.existsByCpfAndIdNot(request.cpf(), id)) {
+//			throw new ConflictException("CPF já cadastrado");
+//		}
+//		if (pessoaRepository.existsByEmailAndIdNot(request.email(), id)) {
+//			throw new ConflictException("Email já cadastrado");
+//		}
+//
+//		pessoa.setNome(request.nome());
+//		pessoa.setCpf(request.cpf());
+//		pessoa.setEmail(request.email());
+//		pessoa.setApartamento(request.apartamento());
+//		return pessoaRepository.save(pessoa);
+//	}
 
 	@Transactional
 	public void delete(Long id) {
