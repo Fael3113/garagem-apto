@@ -1,5 +1,6 @@
 package dev.Rafael.GaragemAPTO.config;
 
+import dev.Rafael.GaragemAPTO.exceptions.CarNotYour;
 import dev.Rafael.GaragemAPTO.exceptions.ConflictException;
 import dev.Rafael.GaragemAPTO.exceptions.ResourceNotFoundException;
 import dev.Rafael.GaragemAPTO.exceptions.UsernameOrPasswordInvalidException;
@@ -26,6 +27,12 @@ public class GlobalHandlerException {
 	@ExceptionHandler(UsernameOrPasswordInvalidException.class)
 	@ResponseStatus(HttpStatus.BAD_REQUEST)
 	public String handleUsernameOrPasswordInvalidException(UsernameOrPasswordInvalidException ex) {
+		return ex.getMessage();
+	}
+
+	@ExceptionHandler(CarNotYour.class)
+	@ResponseStatus(HttpStatus.FORBIDDEN)
+	public String handleCarNotYour(CarNotYour ex) {
 		return ex.getMessage();
 	}
 

@@ -48,7 +48,7 @@ public class TokenService {
 
 			return Optional.of(JWTUserData.builder()
 					.id(jwt.getClaim("userId").asLong())
-					.username(jwt.getClaim("username").asString())
+					.username(jwt.getSubject())
 					.cargo(cargo)
 					.build());
 

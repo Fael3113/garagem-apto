@@ -5,6 +5,7 @@ import dev.Rafael.GaragemAPTO.entity.Cargo;
 import dev.Rafael.GaragemAPTO.entity.Carro;
 import dev.Rafael.GaragemAPTO.entity.Pessoa;
 import dev.Rafael.GaragemAPTO.entity.Vaga;
+import dev.Rafael.GaragemAPTO.exceptions.CarNotYour;
 import dev.Rafael.GaragemAPTO.exceptions.ConflictException;
 import dev.Rafael.GaragemAPTO.exceptions.ResourceNotFoundException;
 import dev.Rafael.GaragemAPTO.mapper.CarroMapper;
@@ -14,7 +15,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -109,7 +109,7 @@ public class CarroService {
 
 		Pessoa dono = pessoaService.buscarMeuPerfil(userId);
 		if (!carro.getResponsavel().getId().equals(dono.getId())) {
-			throw new ResourceNotFoundException("Carro não encontrado");
+			throw new CarNotYour("Este carro não lhe pertence");
 		}
 		return carro;
 	}

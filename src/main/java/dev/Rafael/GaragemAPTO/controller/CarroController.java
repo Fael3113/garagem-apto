@@ -6,7 +6,6 @@ import dev.Rafael.GaragemAPTO.controller.response.CarroResponse;
 import dev.Rafael.GaragemAPTO.controller.response.CarroResumoResponse;
 import dev.Rafael.GaragemAPTO.docs.CarroControllerDoc;
 import dev.Rafael.GaragemAPTO.entity.Carro;
-import dev.Rafael.GaragemAPTO.exceptions.ResourceNotFoundException;
 import dev.Rafael.GaragemAPTO.mapper.CarroMapper;
 import dev.Rafael.GaragemAPTO.security.JWTUserData;
 import dev.Rafael.GaragemAPTO.service.CarroService;
@@ -63,7 +62,7 @@ public class CarroController implements CarroControllerDoc {
 		return ResponseEntity.ok(CarroMapper.toCarroResponse(updated));
 	}
 
-	// ---------- ADMIN OU DONO ----------
+	// ---------- ADMIN OU MORADOR ----------
 
 	@GetMapping("/{id}")
 	@PreAuthorize("hasAnyRole('ADMIN','MORADOR')")
@@ -73,7 +72,6 @@ public class CarroController implements CarroControllerDoc {
 		return ResponseEntity.ok(CarroMapper.toCarroResponse(carro));
 	}
 
-	//Testar se como ficará a atribuição de ID do responsavel
 	@PutMapping("/{id}")
 	@PreAuthorize("hasAnyRole('ADMIN','MORADOR')")
 	public ResponseEntity<CarroResponse> update(@AuthenticationPrincipal JWTUserData userData,
@@ -83,7 +81,6 @@ public class CarroController implements CarroControllerDoc {
 		return ResponseEntity.ok(CarroMapper.toCarroResponse(updated));
 	}
 
-	//Testar cenário se MORADOR pode apagar carros de outros
 	@DeleteMapping("/{id}")
 	@PreAuthorize("hasAnyRole('ADMIN','MORADOR')")
 	public ResponseEntity<Void> delete(@AuthenticationPrincipal JWTUserData userData,

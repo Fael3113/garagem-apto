@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class UserController implements UserControllerDoc {
 
-	private UserService userService;
+	private final UserService userService;
 
 	@PutMapping("/me/senha")
 	@PreAuthorize("hasRole('MORADOR')")
