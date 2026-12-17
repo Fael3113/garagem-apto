@@ -6,4 +6,9 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface VagaRepository extends JpaRepository<Vaga, Long> {
+
+	boolean existsByNumeroAndBloco(String numero, String bloco);
+
+	boolean existsByNumeroAndBlocoAndIdNot(String numero, String bloco, Long id);
+
 }

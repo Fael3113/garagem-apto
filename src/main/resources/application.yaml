@@ -1,6 +1,6 @@
 spring:
   application:
-    name: GaragemAPTO
+    name: garagemAPTO
 
   datasource:
     url: ${DB_URL}
@@ -14,6 +14,13 @@ spring:
 
   flyway:
     enabled: true
+
+garagemAPTO:
+  security:
+    secret: ${JWT_SECRET}
+  admin:
+    username: ${ADMIN_USERNAME}
+    password: ${ADMIN_PASSWORD}
 
 springdoc:
   api-docs:
