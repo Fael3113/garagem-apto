@@ -25,7 +25,7 @@ public class GlobalHandlerException {
 
 	@ExceptionHandler(UsernameOrPasswordInvalidException.class)
 	@ResponseStatus(HttpStatus.BAD_REQUEST)
-	public String handleNotFoundException(UsernameOrPasswordInvalidException ex) {
+	public String handleUsernameOrPasswordInvalidException(UsernameOrPasswordInvalidException ex) {
 		return ex.getMessage();
 	}
 

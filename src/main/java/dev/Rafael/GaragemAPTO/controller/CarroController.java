@@ -73,6 +73,7 @@ public class CarroController implements CarroControllerDoc {
 		return ResponseEntity.ok(CarroMapper.toCarroResponse(carro));
 	}
 
+	//Testar se como ficará a atribuição de ID do responsavel
 	@PutMapping("/{id}")
 	@PreAuthorize("hasAnyRole('ADMIN','MORADOR')")
 	public ResponseEntity<CarroResponse> update(@AuthenticationPrincipal JWTUserData userData,
@@ -82,6 +83,7 @@ public class CarroController implements CarroControllerDoc {
 		return ResponseEntity.ok(CarroMapper.toCarroResponse(updated));
 	}
 
+	//Testar cenário se MORADOR pode apagar carros de outros
 	@DeleteMapping("/{id}")
 	@PreAuthorize("hasAnyRole('ADMIN','MORADOR')")
 	public ResponseEntity<Void> delete(@AuthenticationPrincipal JWTUserData userData,
@@ -90,9 +92,7 @@ public class CarroController implements CarroControllerDoc {
 		return ResponseEntity.noContent().build();
 	}
 
-	// ---------- QUALQUER LOGADO ----------
-
-	@GetMapping(value = "/search", params = "placa")
+	@GetMapping(value = "/placa", params = "placa")
 	@PreAuthorize("hasAnyRole('ADMIN','MORADOR')")
 	public ResponseEntity<CarroResumoResponse> findByPlaca(@RequestParam String placa) {
 		return ResponseEntity.ok(CarroMapper.toCarroResumoResponse(carroService.findByPlaca(placa)));
