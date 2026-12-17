@@ -2,6 +2,7 @@ package dev.Rafael.GaragemAPTO.mapper;
 
 import dev.Rafael.GaragemAPTO.controller.request.CarroRequest;
 import dev.Rafael.GaragemAPTO.controller.response.CarroResponse;
+import dev.Rafael.GaragemAPTO.controller.response.CarroResumoResponse;
 import dev.Rafael.GaragemAPTO.entity.Carro;
 import dev.Rafael.GaragemAPTO.entity.Pessoa;
 import dev.Rafael.GaragemAPTO.entity.Vaga;
@@ -28,6 +29,14 @@ public class CarroMapper {
 				.placa(carro.getPlaca())
 				.responsavel(carro.getResponsavel().getNome())
 				.vaga(carro.getVaga().getNumero())
+				.build();
+	}
+
+	public static CarroResumoResponse toCarroResumoResponse(Carro carro) {
+		return CarroResumoResponse.builder()
+				.modelo(carro.getModelo())
+				.placa(carro.getPlaca())
+				.email(carro.getResponsavel().getEmail())
 				.build();
 	}
 }
