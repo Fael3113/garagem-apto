@@ -39,7 +39,7 @@ public class CarroController implements CarroControllerDoc {
 
 	@GetMapping("/me")
 	@PreAuthorize("hasRole('MORADOR')")
-	public ResponseEntity<List<CarroResponse>> findMeus(@AuthenticationPrincipal JWTUserData userData) {
+	public ResponseEntity<List<CarroResponse>> findMeu(@AuthenticationPrincipal JWTUserData userData) {
 		return ResponseEntity.ok(carroService.findMeu(userData.id()).stream()
 				.map(CarroMapper::toCarroResponse)
 				.toList());

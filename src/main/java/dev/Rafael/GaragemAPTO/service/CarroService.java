@@ -46,8 +46,6 @@ public class CarroService {
 				.orElseThrow(() -> new ResourceNotFoundException("Carro não encontrado"));
 	}
 
-	// ---------- ESCRITA ----------
-
 	@Transactional
 	public Carro save(Long userId, CarroRequest request) {
 		Pessoa responsavel = pessoaService.buscarMeuPerfil(userId);
@@ -100,8 +98,6 @@ public class CarroService {
 	public void delete(Long id, Long userId, Cargo cargo) {
 		carroRepository.delete(buscarComAcesso(id, userId, cargo));
 	}
-
-	// ---------- REGRAS ----------
 
 	private Carro buscarComAcesso(Long id, Long userId, Cargo cargo) {
 		Carro carro = carroRepository.findById(id)

@@ -2,7 +2,6 @@ package dev.Rafael.GaragemAPTO.controller;
 
 import dev.Rafael.GaragemAPTO.controller.request.AlterarSenhaRequest;
 import dev.Rafael.GaragemAPTO.docs.UserControllerDoc;
-import dev.Rafael.GaragemAPTO.exceptions.SenhaAtualIncorretaException;
 import dev.Rafael.GaragemAPTO.security.JWTUserData;
 import dev.Rafael.GaragemAPTO.service.UserService;
 import jakarta.validation.Valid;
@@ -25,7 +24,7 @@ public class UserController implements UserControllerDoc {
 	@PutMapping("/me/senha")
 	@PreAuthorize("hasRole('MORADOR')")
 	public ResponseEntity<Void> alterarSenha(@AuthenticationPrincipal JWTUserData userData,
-	                                         @Valid @RequestBody AlterarSenhaRequest request) throws SenhaAtualIncorretaException {
+	                                         @Valid @RequestBody AlterarSenhaRequest request) {
 		userService.alterarSenha(userData.id(), request);
 		return ResponseEntity.noContent().build();
 	}

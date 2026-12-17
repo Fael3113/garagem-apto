@@ -1,7 +1,6 @@
 package dev.Rafael.GaragemAPTO.docs;
 
 import dev.Rafael.GaragemAPTO.controller.request.AlterarSenhaRequest;
-import dev.Rafael.GaragemAPTO.exceptions.SenhaAtualIncorretaException;
 import dev.Rafael.GaragemAPTO.security.JWTUserData;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -19,6 +18,6 @@ public interface UserControllerDoc {
 	@ApiResponse(responseCode = "204", description = "Senha alterada")
 	@ApiResponse(responseCode = "400", description = "Dados inválidos ou senha atual incorreta")
 	@ApiResponse(responseCode = "401", description = "Não autenticado")
-	ResponseEntity<Void> alterarSenha(JWTUserData userData, AlterarSenhaRequest request) throws SenhaAtualIncorretaException;
+	ResponseEntity<Void> alterarSenha(JWTUserData userData, AlterarSenhaRequest request);
 
 }
